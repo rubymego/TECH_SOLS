@@ -1,0 +1,151 @@
+texto,categoria,prioridad
+"la pantalla de mi laptop se ha puesto toda negra y no se ve nada urgente necesito para mi trabajo",pantalla,alta
+"mi monitor sale con rayas de colores y ya no se ve nada",pantalla,alta
+"se me cayó la laptop y la pantalla se ha rajado todita no se ve nada",pantalla,alta
+"la pantalla parpadea a cada rato y me duele la vista",pantalla,media
+"hay una manchita blanca en la esquina de la pantalla pero igual se ve",pantalla,baja
+"el monitor se apaga solito y vuelve a prender ya no puedo trabajar así",pantalla,alta
+"la pantalla se ve bien oscura casi no se distingue nada aunque le subo el brillo",pantalla,media
+"oiga la pantalla tiene un pixel muerto chiquito nomás",pantalla,baja
+"mi computadora prende pero el monitor dice sin señal",pantalla,alta
+"la imagen sale toda borrosa y con colores raros como verdoso",pantalla,media
+"la pantalla táctil de mi laptop ya no responde cuando la toco",pantalla,media
+"la bisagra de la pantalla está floja y a veces la imagen se va",pantalla,media
+"el brillo no se puede bajar está siempre al máximo",pantalla,baja
+"mi monitor tiene una línea vertical verde al medio",pantalla,media
+"se ve todo amarillento la pantalla pero sí funciona",pantalla,baja
+"la pantalla se queda en blanco apenas prendo la laptop ayúdeme mañana tengo que presentar",pantalla,alta
+"cuando muevo la tapa de la laptop la pantalla se pone negra",pantalla,media
+"el monitor hace un zumbido y la imagen tiembla",pantalla,media
+"la pantalla está rota y sale como tinta negra regada",pantalla,alta
+"las letras se ven muy chiquitas y estiradas en el monitor",pantalla,baja
+"no hay imagen en la pantalla pero escucho que la computadora está prendida",pantalla,alta
+"la pantalla de mi celular se ha trizado un poquito al costado",pantalla,baja
+"la pantalla tiene sombras como fantasmas cuando muevo las ventanas",pantalla,baja
+"la laptop muestra la imagen al revés y cortada",pantalla,media
+"mi monitor se ve con cuadraditos y manchas de colores urgente por favor",pantalla,alta
+"la batería de mi laptop ya no carga nada se apaga apenas le saco el cargador",bateria,alta
+"la batería dura media horita nomás antes duraba cuatro horas",bateria,media
+"mi laptop no prende ni con el cargador conectado la luz no se enciende",bateria,alta
+"la batería se ha hinchado y la tapa de abajo se está levantando",bateria,alta
+"el cargador se calienta bien feo y huele a quemado",bateria,alta
+"dice conectado pero no se está cargando la batería",bateria,media
+"la batería baja rapidito cuando veo videos",bateria,baja
+"tengo que mover el cable del cargador para que cargue",bateria,media
+"el porcentaje de batería salta de cincuenta a cero de golpe",bateria,media
+"la laptop se apaga de la nada cuando la batería marca veinte por ciento",bateria,media
+"el cargador de mi laptop se ha malogrado ya no hace nada",bateria,alta
+"mi celular se descarga solito en la noche aunque no lo uso",bateria,baja
+"la batería demora horas en cargar antes cargaba más rápido",bateria,baja
+"sale un aviso que dice reemplace la batería",bateria,baja
+"la computadora no enciende para nada y el foquito del cargador no prende urgente",bateria,alta
+"la batería se calienta demasiado y quema la mano",bateria,alta
+"la laptop solo funciona enchufada sin el cable se apaga",bateria,media
+"el conector donde va el cargador está flojo y no carga bien",bateria,media
+"la batería ya está viejita y dura poquito",bateria,baja
+"mi laptop se apagó y no quiere volver a prender ni cargando toda la noche",bateria,alta
+"el cable del cargador está pelado y saca chispas",bateria,alta
+"cuando enchufo el cargador la laptop hace un ruidito y no carga",bateria,media
+"la carga no pasa del ochenta por ciento",bateria,baja
+"la batería del mouse inalámbrico se acaba muy rápido",bateria,baja
+"la laptop se queda sin batería aunque la dejo cargando",bateria,media
+"mi computadora está bien lenta se cuelga a cada rato urgente necesito para mis clases",software,alta
+"me sale pantalla azul con un error y se reinicia sola",software,alta
+"windows no arranca se queda en el logo dando vueltas",software,alta
+"creo que mi computadora tiene virus salen anuncios por todos lados",software,media
+"no puedo instalar el office me sale error",software,media
+"el word se cierra solito cuando estoy escribiendo",software,media
+"la computadora está un poco lenta al prender",software,baja
+"quiero que me instalen el antivirus y actualicen el sistema",software,baja
+"se borraron mis archivos de la tesis y necesito recuperarlos ya",software,alta
+"me pide activar windows y sale una marca de agua",software,baja
+"los programas se traban y tengo que reiniciar a cada rato",software,media
+"no abre el navegador chrome se queda congelado",software,media
+"me olvidé la contraseña de windows y no puedo entrar",software,alta
+"sale un mensaje que mis archivos están encriptados y piden pagar",software,alta
+"la actualización de windows se quedó en treinta por ciento hace horas",software,media
+"el excel no abre mis archivos dice que están dañados",software,media
+"quiero formatear mi laptop porque está muy cargada",software,baja
+"la computadora se reinicia sola cuando abro juegos",software,media
+"el sistema de facturación de mi negocio no abre y tengo clientes esperando",software,alta
+"no me deja instalar programas dice que falta espacio",software,baja
+"la laptop se congela y el mouse no se mueve",software,media
+"se me abren ventanas raras solitas y el navegador cambia de página",software,media
+"mi celular se reinicia solo y se queda en el logo",software,alta
+"el zoom no detecta mi cámara para mis clases virtuales",software,media
+"quiero que me pasen mis fotos a otra computadora y me instalen programas",software,baja
+"no tengo internet en mi computadora urgente tengo que enviar un trabajo",red,alta
+"el wifi se desconecta a cada rato",red,media
+"mi laptop no detecta ninguna red wifi",red,alta
+"el internet está bien lento las páginas demoran en cargar",red,media
+"el router tiene una luz roja prendida y no hay internet",red,alta
+"dice conectado sin internet en el wifi",red,alta
+"la señal del wifi no llega al segundo piso",red,baja
+"quiero cambiar la contraseña del wifi",red,baja
+"el cable de red no funciona dice cable desconectado",red,media
+"en mi tienda no hay internet y no puedo cobrar con yape",red,alta
+"el internet se cae en las tardes cuando llueve",red,media
+"los videos se cortan y cargan a cada ratito",red,baja
+"mi celular se conecta al wifi pero la laptop no",red,media
+"no puedo entrar a ninguna página pero el wifi aparece conectado",red,alta
+"quiero instalar un repetidor para que llegue la señal a la cocina",red,baja
+"la red de la oficina no funciona ninguna computadora tiene internet",red,alta
+"el wifi aparece y desaparece de la lista",red,media
+"la conexión es muy inestable en las videollamadas se congela",red,media
+"no puedo compartir archivos entre las computadoras de la red",red,baja
+"el módem hace clic y se reinicia solo",red,media
+"se cayó el internet en todo el local desde la mañana",red,alta
+"me piden configurar el router nuevo que compré",red,baja
+"el internet funciona solo cerca del router",red,baja
+"la tarjeta de red de mi computadora no aparece",red,media
+"mi laptop se conecta pero sale error de dns",red,media
+"la impresora no imprime nada y tengo que entregar documentos hoy",impresora,alta
+"la impresora se atasca el papel a cada rato",impresora,media
+"las hojas salen con rayas y manchas de tinta",impresora,media
+"la impresora sale con colores desteñidos le falta tinta",impresora,baja
+"la computadora no reconoce la impresora",impresora,media
+"la impresora parpadea una luz naranja y no hace nada",impresora,alta
+"quiero que me recarguen el sistema de tinta continua",impresora,baja
+"la impresora hace un ruido fuerte y no jala el papel",impresora,media
+"no puedo escanear documentos con la multifuncional",impresora,media
+"la impresora imprime hojas en blanco",impresora,alta
+"necesito instalar el driver de la impresora en mi laptop nueva",impresora,baja
+"la impresora de mi librería no funciona y tengo cola de clientes",impresora,alta
+"la impresora imprime lento demasiado lento",impresora,baja
+"dice error de cartucho y no deja imprimir",impresora,media
+"la impresora wifi no se conecta a la red",impresora,media
+"las letras salen torcidas en la impresión",impresora,baja
+"la impresora no prende ni la luz se enciende urgente",impresora,alta
+"sale papel arrugado de la impresora",impresora,baja
+"los documentos se quedan en cola y no imprimen",impresora,media
+"la impresora mancha las hojas con tinta negra en los bordes",impresora,baja
+"la fotocopiadora no saca copias y tengo que sacar copias de exámenes ahorita",impresora,alta
+"la impresora tiene una lucecita prendida que dice almohadillas llenas",impresora,media
+"el escáner saca las imágenes oscuras",impresora,baja
+"la impresora no agarra el papel grueso",impresora,baja
+"la ticketera de mi negocio no imprime las boletas",impresora,alta
+"urgente ya no veo nada en la pantalla y tengo que trabajar hoy mismo",pantalla,alta
+"no hay apuro pero la pantalla tiene un rayón chiquito",pantalla,baja
+"de vez en cuando la pantalla parpadea un ratito y se normaliza",pantalla,media
+"ayúdeme rápido la pantalla se apagó y no vuelve",pantalla,alta
+"cuando pueda revíseme el brillo de la pantalla que está un poco bajo",pantalla,baja
+"urgente la laptop no prende para nada ya probé con otro cargador",bateria,alta
+"sin apuro la batería dura un poquito menos que antes",bateria,baja
+"a veces el cargador deja de cargar y luego vuelve",bateria,media
+"por favor rápido la batería está botando humo",bateria,alta
+"cuando tenga tiempo cámbieme la batería que ya está gastadita",bateria,baja
+"urgente no puedo entrar a mi computadora y hoy tengo que entregar todo",software,alta
+"sin apuro quiero que me instalen un programa para editar fotos",software,baja
+"a veces el programa se cierra pero vuelvo a abrir y funciona",software,media
+"ayuda rápido mi computadora no arranca el sistema y tengo exámenes",software,alta
+"cuando pueda actualíceme los programas nomás",software,baja
+"urgente se cayó el internet en mi negocio y no puedo vender",red,alta
+"sin apuro quiero mejorar la señal del wifi en mi cuarto",red,baja
+"a veces el wifi se pone lento en la noche",red,media
+"ayúdeme rápido no hay internet y tengo clase virtual ahorita",red,alta
+"cuando pueda configúreme el wifi para mis hijos",red,baja
+"urgente la impresora no saca nada y tengo que imprimir la tesis hoy",impresora,alta
+"sin apuro la impresora imprime un poco clarito",impresora,baja
+"a veces se atraca la hoja en la impresora pero luego sigue",impresora,media
+"ayúdeme rápido la impresora de la oficina no funciona y hay cola",impresora,alta
+"cuando tenga tiempo límpieme los cabezales de la impresora",impresora,baja
