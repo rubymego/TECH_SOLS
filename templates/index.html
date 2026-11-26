@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicio Técnico · Grupo Vasco</title>
+  <!-- Aplicar el tema guardado antes de pintar (evita parpadeo) -->
+  <script>
+    if (localStorage.getItem("tema") === "oscuro") document.documentElement.dataset.tema = "oscuro";
+  </script>
+  <link rel="icon" href="{{ url_for('static', filename='img/logo.png') }}">
+  <!-- Tipografía, iconos y gráficos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+  <!-- Menú lateral blanco (en celular pasa a barra inferior) -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Grupo Vasco">
+    </div>
+    <p class="menu-titulo">Menú principal</p>
+    <nav class="menu">
+      <button class="menu-item activo" data-vista="diagnostico"><i class="bi bi-mic-fill"></i><span>Diagnóstico</span></button>
+      <button class="menu-item" data-vista="solicitudes"><i class="bi bi-clipboard-check-fill"></i><span>Solicitudes</span><b id="badgeSolicitudes" class="badge">0</b></button>
+      <button class="menu-item" data-vista="resumen"><i class="bi bi-bar-chart-line-fill"></i><span>Resumen</span></button>
+    </nav>
+    <div class="sidebar-lema">
+      <i class="bi bi-patch-check-fill"></i>
+      <strong>Expertos en tecnología</strong>
+      <small>Grupo Vasco · Huánuco</small>
+    </div>
+  </aside>
+
+  <div class="principal">
+    <!-- Barra superior -->
+    <header class="topbar">
+      <div class="topbar-izq">
+        <img class="topbar-logo" src="{{ url_for('static', filename='img/logo.png') }}" alt="Grupo Vasco">
+        <div>
+          <h1 id="tituloSeccion">Diagnóstico</h1>
+          <p id="subtituloSeccion">Asistente de diagnóstico por voz y foto</p>
+        </div>
+      </div>
+      <div class="topbar-buscador">
+        <i class="bi bi-search"></i>
+        <input id="buscarGlobal" type="search" placeholder="Buscar solicitudes por cliente, equipo o falla">
+      </div>
+      <div class="topbar-der">
+        <div class="fecha"><i class="bi bi-calendar3"></i> <span id="fechaHoy"></span></div>
+        <button id="btnTema" class="btn-tema" title="Cambiar modo claro / oscuro" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars-fill"></i>
+        </button>
+        <div class="avatar" title="Técnico de turno"><span>GV</span></div>
+      </div>
+    </header>
+
+    <main class="contenido">
+      <!-- ================= VISTA: DIAGNÓSTICO ================= -->
+      <section class="vista activa" id="vista-diagnostico">
+        <div class="banner">
+          <div>
+            <span class="banner-saludo">👋 Hola, bienvenido</span>
+            <h2>Servicio Técnico Grupo Vasco</h2>
+            <p>Cuéntanos la falla con tu voz y nuestra IA te dice qué tiene tu equipo y cómo solucionarlo.</p>
+          </div>
+          <i class="bi bi-cpu banner-icono"></i>
+        </div>
+
+        <div class="diag-grid">
+          <!-- Columna izquierda: voz + formulario -->
+          <div class="columna">
+            <div class="tarjeta tarjeta-voz">
+              <div class="voz-cabecera">
+                <div>
+                  <h3>Cuéntanos qué le pasa a tu equipo</h3>
+                  <p>Presiona el micrófono y describe la falla con tus palabras.</p>
+                </div>
+                <span class="chip-ia"><i class="bi bi-stars"></i> IA</span>
+              </div>
+
+              <div class="voz-centro">
+                <div id="ondasIzq" class="ondas"><span></span><span></span><span></span><span></span><span></span></div>
+                <button id="btnMic" class="mic" title="Hablar" aria-label="Hablar"><i class="bi bi-mic-fill"></i></button>
+                <div id="ondasDer" class="ondas"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+              <p id="estadoMic" class="estado-mic">Presiona el micrófono y habla</p>
+
+              <!-- Diagnóstico por foto: archivo o cámara (en celular abre la cámara) -->
+              <div class="foto-zona">
+                <input id="inputFoto" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden>
+                <div class="foto-botones">
+                  <button id="btnFoto" class="btn-foto" type="button"><i class="bi bi-camera-fill"></i> Subir o tomar foto del equipo</button>
+                  <button id="btnCamara" class="btn-foto" type="button"><i class="bi bi-camera-video-fill"></i> Usar cámara</button>
+                </div>
+
+                <!-- Cámara en vivo: analiza un cuadro cada 1.5 s -->
+                <div id="camaraCaja" class="camara-caja oculto">
+                  <div class="camara-video">
+                    <video id="videoCamara" autoplay playsinline muted></video>
+                    <span class="camara-vivo"><i class="bi bi-record-circle-fill"></i> En vivo</span>
+                  </div>
+                  <p id="estadoCamara" class="camara-estado">Encendiendo la cámara...</p>
+                  <div class="camara-botones">
+                    <button id="btnCapturar" class="btn-foto btn-foto-solido" type="button" disabled><i class="bi bi-camera-fill"></i> Capturar foto</button>
+                    <button id="btnCerrarCamara" class="btn-foto" type="button"><i class="bi bi-x-circle-fill"></i> Cerrar cámara</button>
+                  </div>
+                </div>
+                <p id="errorCamara" class="camara-error oculto"></p>
+                <div id="fotoPrevia" class="foto-previa oculto">
+                  <img id="imgPrevia" alt="Vista previa del equipo">
+                  <div class="foto-previa-info">
+                    <strong id="nombreFoto"></strong>
+                    <small id="estadoFoto">Analizando foto...</small>
+                  </div>
+                  <button id="btnQuitarFoto" class="foto-quitar" type="button" title="Quitar foto" aria-label="Quitar foto"><i class="bi bi-x-lg"></i></button>
+                </div>
+              </div>
+
+              <textarea id="texto" rows="2" placeholder="Aquí aparecerá lo que digas (también puedes escribir)"></textarea>
+              <button id="btnDiagnosticar" class="btn btn-blanco"><i class="bi bi-lightning-charge-fill"></i> Diagnosticar</button>
+            </div>
+
+            <div class="tarjeta">
+              <h3 class="titulo-tarjeta"><span class="ico azul"><i class="bi bi-file-earmark-text-fill"></i></span> Solicitud de servicio</h3>
+              <form id="formSolicitud" class="formulario">
+                <label>Nombre del cliente
+                  <input id="cliente" required placeholder="Ej. Rosa Huamán" autocomplete="off">
+                </label>
+                <label>Teléfono (WhatsApp)
+                  <input id="telefono" type="tel" placeholder="Ej. 987 654 321" inputmode="tel">
+                </label>
+
+                <!-- Historial del cliente (aparece al escribir el nombre) -->
+                <div id="historialCliente" class="historial ancho oculto"></div>
+
+                <label>Equipo
+                  <input id="equipo" required placeholder="Ej. Laptop HP">
+                  <small id="avisoEquipo" class="aviso-campo oculto"></small>
+                </label>
+                <label>Técnico asignado
+                  <select id="tecnico">
+                    <option value="">Sin asignar</option>
+                    {% for t in tecnicos %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+                  </select>
+                  <small id="avisoTecnico" class="aviso-campo oculto"></small>
+                </label>
+                <label class="ancho">Falla
+                  <textarea id="falla" rows="2" required placeholder="Descripción de la falla"></textarea>
+                </label>
+                <div class="fila3 ancho">
+                  <label>Categoría
+                    <select id="categoria" required>
+                      <option value="">Selecciona</option>
+                      <option value="pantalla">Pantalla</option>
+                      <option value="bateria">Batería</option>
+                      <option value="software">Software</option>
+                      <option value="red">Red</option>
+                      <option value="impresora">Impresora</option>
+                      <option value="teclado">Teclado</option>
+                    </select>
+                  </label>
+                  <label>Prioridad
+                    <select id="prioridad" required>
+                      <option value="">Selecciona</option>
+                      <option value="alta">Alta</option>
+                      <option value="media">Media</option>
+                      <option value="baja">Baja</option>
+                    </select>
+                  </label>
+                  <label>Costo estimado
+                    <input id="costo" placeholder="S/ 0 - S/ 0">
+                  </label>
+                </div>
+                <label class="ancho"><span>Solución sugerida <small>(opcional)</small></span>
+                  <textarea id="solucion" rows="2" placeholder="Usa el botón «Usar esta solución» o escribe una"></textarea>
+                </label>
+                <button class="btn btn-marino ancho" type="submit"><i class="bi bi-save-fill"></i> Guardar solicitud</button>
+              </form>
+              <p id="mensaje" class="mensaje"></p>
+            </div>
+          </div>
+
+          <!-- Columna derecha: resultado a todo lo alto -->
+          <div class="tarjeta tarjeta-resultado">
+            <h3 class="titulo-tarjeta"><span class="ico turquesa"><i class="bi bi-activity"></i></span> Resultado del diagnóstico</h3>
+
+            <!-- Antes de diagnosticar: cómo funciona -->
+            <div id="sinResultado" class="sin-resultado">
+              <div class="sin-icono"><i class="bi bi-soundwave"></i></div>
+              <h4>Aún no hay diagnóstico</h4>
+              <p>Sigue estos 4 pasos para atender al cliente</p>
+              <ol class="como-funciona">
+                <li class="paso-c azul"><b>1</b><div><strong>Habla o toma una foto</strong><span>Cuenta la falla con el micrófono o sube una foto del equipo.</span></div><i class="bi bi-mic-fill"></i></li>
+                <li class="paso-c turquesa"><b>2</b><div><strong>Analiza</strong><span>La IA detecta la categoría y la prioridad.</span></div><i class="bi bi-cpu-fill"></i></li>
+                <li class="paso-c violeta"><b>3</b><div><strong>Soluciona</strong><span>Recibe los pasos sugeridos y el costo estimado.</span></div><i class="bi bi-tools"></i></li>
+                <li class="paso-c verde"><b>4</b><div><strong>Guarda</strong><span>Registra la solicitud y entrega la orden en PDF.</span></div><i class="bi bi-save-fill"></i></li>
+              </ol>
+            </div>
+
+            <!-- Después de diagnosticar -->
+            <div id="resultado" class="oculto">
+              <!-- Aviso de urgencia: prioridad alta o equipo mojado -->
+              <div id="avisoUrgente" class="aviso-urgente oculto">
+                <i class="bi bi-exclamation-octagon-fill"></i>
+                <div><strong>Atender primero</strong><small id="motivoUrgente"></small></div>
+              </div>
+
+              <!-- Resultado de la foto -->
+              <div id="resultadoFoto" class="resultado-foto oculto">
+                <img id="resFotoImg" alt="Foto analizada">
+                <div class="resultado-foto-datos">
+                  <small>Diagnóstico por foto <span id="chipVivo" class="chip-vivo oculto"><i class="bi bi-record-circle-fill"></i> En vivo</span></small>
+                  <div class="foto-deteccion">
+                    <span id="resEquipo" class="foto-linea"></span>
+                    <div class="barra"><span id="barEquipo"></span></div>
+                  </div>
+                  <div class="foto-deteccion">
+                    <span id="resFalla" class="foto-linea"></span>
+                    <div class="barra"><span id="barFalla"></span></div>
+                  </div>
+                  <div id="avisosFoto"></div>
+                </div>
+              </div>
+
+              <!-- Combinación voz + foto -->
+              <div id="combinacion" class="combinacion oculto"></div>
+
+              <div id="resultadoVoz" class="resultado-grid">
+                <div class="resultado-item">
+                  <small>Categoría</small>
+                  <span id="resCategoria" class="etiqueta"></span>
+                  <div class="barra"><span id="barCategoria"></span></div>
+                  <small id="confCategoria" class="confianza"></small>
+                </div>
+                <div class="resultado-item">
+                  <small>Prioridad</small>
+                  <span id="resPrioridad" class="etiqueta"></span>
+                  <div class="barra"><span id="barPrioridad"></span></div>
+                  <small id="confPrioridad" class="confianza"></small>
+                </div>
+              </div>
+
+              <div id="cajaSolucion" class="solucion">
+                <div class="solucion-cabecera">
+                  <span class="ico turquesa-solido"><i class="bi bi-tools"></i></span>
+                  <h4>Solución sugerida</h4>
+                </div>
+                <div id="alertasRiesgo"></div>
+                <div class="solucion-diag">
+                  <small>Diagnóstico probable</small>
+                  <p id="solDiagnostico"></p>
+                </div>
+                <ol id="solPasos" class="solucion-pasos"></ol>
+                <div class="solucion-datos">
+                  <span><i class="bi bi-clock-history"></i> <b>Tiempo:</b> <span id="solTiempo"></span></span>
+                  <span id="solRepuesto"></span>
+                </div>
+                <div class="costo-caja">
+                  <i class="bi bi-cash-coin"></i>
+                  <div><small>Costo aproximado</small><strong id="solCosto"></strong></div>
+                </div>
+                <button id="btnUsarSolucion" class="btn btn-turquesa" type="button"><i class="bi bi-clipboard-plus"></i> Usar esta solución</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= VISTA: SOLICITUDES ================= -->
+      <section class="vista" id="vista-solicitudes">
+        <div class="tarjeta">
+          <div class="tabla-cabecera">
+            <h3 class="titulo-tarjeta"><span class="ico azul"><i class="bi bi-list-check"></i></span> Solicitudes registradas</h3>
+            <div class="filtros">
+              <div class="buscador">
+                <i class="bi bi-search"></i>
+                <input id="buscar" type="search" placeholder="Buscar código, cliente, equipo o falla">
+              </div>
+              <select id="filtroPrioridad">
+                <option value="">Todas las prioridades</option>
+                <option value="alta">Alta</option>
+                <option value="media">Media</option>
+                <option value="baja">Baja</option>
+              </select>
+              <select id="filtroEstado">
+                <option value="">Todos los estados</option>
+                {% for e in estados %}<option value="{{ e }}">{{ e }}</option>{% endfor %}
+              </select>
+              <button id="btnExportar" class="btn btn-verde" type="button"><i class="bi bi-file-earmark-excel-fill"></i> Exportar a Excel</button>
+            </div>
+          </div>
+          <div class="tabla-cont">
+            <table class="tabla">
+              <thead>
+                <tr><th>Código</th><th>Cliente y equipo</th><th>Falla y solución</th><th>Categoría / Prioridad</th><th>Estado</th><th>Técnico / Costo</th><th class="col-acciones">Acciones</th></tr>
+              </thead>
+              <tbody id="tablaSolicitudes"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= VISTA: RESUMEN ================= -->
+      <section class="vista" id="vista-resumen">
+        <div class="resumen">
+          <div class="stat azul">
+            <span class="stat-icono"><i class="bi bi-clipboard-data-fill"></i></span>
+            <div><small>Total</small><strong id="statTotal">0</strong><em id="mesTotal">0 solicitudes este mes</em></div>
+          </div>
+          <div class="stat rojo">
+            <span class="stat-icono"><i class="bi bi-exclamation-octagon-fill"></i></span>
+            <div><small>Prioridad alta</small><strong id="statAlta">0</strong><em id="mesAlta">0 solicitudes este mes</em></div>
+          </div>
+          <div class="stat naranja">
+            <span class="stat-icono"><i class="bi bi-exclamation-triangle-fill"></i></span>
+            <div><small>Prioridad media</small><strong id="statMedia">0</strong><em id="mesMedia">0 solicitudes este mes</em></div>
+          </div>
+          <div class="stat verde">
+            <span class="stat-icono"><i class="bi bi-check-circle-fill"></i></span>
+            <div><small>Prioridad baja</small><strong id="statBaja">0</strong><em id="mesBaja">0 solicitudes este mes</em></div>
+          </div>
+        </div>
+
+        <!-- Avance por estado -->
+        <div class="estados-resumen" id="estadosResumen"></div>
+
+        <div class="graficos">
+          <div class="tarjeta">
+            <h3 class="titulo-tarjeta"><span class="ico violeta"><i class="bi bi-pie-chart-fill"></i></span> Fallas por categoría</h3>
+            <div class="grafico-caja"><canvas id="graficoCategorias"></canvas></div>
+          </div>
+          <div class="tarjeta">
+            <h3 class="titulo-tarjeta"><span class="ico rosa"><i class="bi bi-pie-chart-fill"></i></span> Solicitudes por prioridad</h3>
+            <div class="grafico-caja"><canvas id="graficoPrioridades"></canvas></div>
+          </div>
+          <div class="tarjeta">
+            <h3 class="titulo-tarjeta"><span class="ico azul"><i class="bi bi-graph-up"></i></span> Solicitudes por día</h3>
+            <div class="grafico-caja"><canvas id="graficoDias"></canvas></div>
+          </div>
+          <div class="tarjeta">
+            <h3 class="titulo-tarjeta"><span class="ico turquesa"><i class="bi bi-list-ol"></i></span> Fallas más frecuentes</h3>
+            <div class="grafico-caja"><canvas id="graficoFrecuentes"></canvas></div>
+          </div>
+          <div class="tarjeta">
+            <h3 class="titulo-tarjeta"><span class="ico azul"><i class="bi bi-person-gear"></i></span> Solicitudes por técnico</h3>
+            <div class="grafico-caja"><canvas id="graficoTecnicos"></canvas></div>
+          </div>
+          <div class="tarjeta">
+            <h3 class="titulo-tarjeta"><span class="ico turquesa"><i class="bi bi-camera-fill"></i></span> Diagnósticos por foto</h3>
+            <div class="grafico-caja"><canvas id="graficoFotos"></canvas></div>
+          </div>
+          <div class="tarjeta grafico-ancho">
+            <div class="grafico-cab">
+              <h3 class="titulo-tarjeta"><span class="ico verde"><i class="bi bi-cash-stack"></i></span> Costo estimado acumulado del mes</h3>
+              <strong id="totalCostoMes" class="total-costo">S/ 0</strong>
+            </div>
+            <div class="grafico-caja"><canvas id="graficoCosto"></canvas></div>
+            <small class="confianza">Suma del punto medio de cada rango de costo estimado (ej. S/ 180 - S/ 450 cuenta S/ 315).</small>
+          </div>
+        </div>
+
+        <!-- Sobre el modelo (datos de GET /info-modelo) -->
+        <div class="tarjeta modelo-info">
+          <h3 class="titulo-tarjeta"><span class="ico violeta"><i class="bi bi-cpu-fill"></i></span> Sobre el modelo</h3>
+          <div id="infoModelo" class="modelo-grid">
+            <p class="cargando">Cargando información del modelo...</p>
+          </div>
+        </div>
+
+        <!-- Diagnóstico por foto (datos de las solicitudes y de GET /info-modelo-imagen) -->
+        <div class="tarjeta modelo-info">
+          <h3 class="titulo-tarjeta"><span class="ico turquesa"><i class="bi bi-camera-fill"></i></span> Diagnóstico por foto</h3>
+          <div class="foto-resumen">
+            <div class="stat turquesa">
+              <span class="stat-icono"><i class="bi bi-image-fill"></i></span>
+              <div><small>Diagnósticos por foto</small><strong id="statFotos">0</strong><em id="pctFotos">0% de las solicitudes</em></div>
+            </div>
+            <div id="fotosPorClase" class="fotos-clases"></div>
+          </div>
+          <h4 class="subtitulo-modelo"><i class="bi bi-bandaid-fill"></i> Modelo de falla o daño</h4>
+          <div id="infoModeloImagen" class="modelo-grid">
+            <p class="cargando">Cargando información del modelo de imágenes...</p>
+          </div>
+          <h4 class="subtitulo-modelo"><i class="bi bi-laptop"></i> Modelo de tipo de equipo</h4>
+          <div id="infoModeloEquipo" class="modelo-grid">
+            <p class="cargando">Cargando información del modelo de equipo...</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="pie">© Grupo Vasco · Expertos en tecnología</footer>
+    </main>
+  </div>
+
+  <!-- Detalle de la solicitud: línea de tiempo, QR, fotos antes/después -->
+  <dialog id="modalDetalle" class="modal">
+    <div id="detalleContenido"></div>
+  </dialog>
+  <input id="inputFotoDetalle" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden>
+
+  <!-- Listas del servidor -->
+  <script>
+    const ESTADOS = {{ estados|tojson }};
+    const TECNICOS = {{ tecnicos|tojson }};
+    const URL_BASE = {{ url_base|tojson }};
+    const DIAS_GARANTIA = {{ dias_garantia|tojson }};
+    const TECNICO_POR_DETECCION = {{ tecnico_auto|tojson }}; // tabla editable en app.py
+    const FALLAS_URGENTES = {{ fallas_urgentes|tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/soluciones.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

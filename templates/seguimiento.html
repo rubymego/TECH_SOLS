@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seguimiento {{ codigo }} · Grupo Vasco</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/logo.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<!-- Página pública: solo código, equipo, estado y fechas (sin datos del cliente) -->
+<body class="pagina-seguimiento">
+  <main class="seg-contenedor">
+    <img class="seg-logo" src="{{ url_for('static', filename='img/logo.png') }}" alt="Grupo Vasco">
+
+    {% if s %}
+    <div class="tarjeta seg-tarjeta">
+      <div class="seg-cabecera">
+        <div>
+          <small>Orden de servicio</small>
+          <h1>{{ s.codigo }}</h1>
+        </div>
+        {% set clases = {"Pendiente": "pendiente", "En reparación": "reparacion", "Listo": "listo", "Entregado": "entregado"} %}
+        <span class="estado-chip {{ clases.get(s.estado, '') }}">{{ s.estado }}</span>
+      </div>
+
+      <div class="seg-datos">
+        <div><i class="bi bi-laptop"></i><span><small>Equipo</small><strong>{{ s.equipo }}</strong></span></div>
+        <div><i class="bi bi-calendar-check"></i><span><small>Fecha de ingreso</small><strong>{{ s.fecha }}</strong></span></div>
+      </div>
+
+      {% if s.foto %}
+      <!-- Foto del equipo guardada al registrar la solicitud -->
+      <figure class="seg-foto">
+        <img src="{{ s.foto }}" alt="Foto del equipo">
+        <figcaption><i class="bi bi-camera-fill"></i> Foto del equipo al ingresar</figcaption>
+      </figure>
+      {% endif %}
+
+      <h3 class="titulo-tarjeta"><span class="ico turquesa"><i class="bi bi-signpost-2-fill"></i></span> Estado de tu equipo</h3>
+      <ol class="linea-tiempo">
+        {% for p in pasos %}
+        <li class="{{ 'hecho' if p.hecho }} {{ 'actual' if p.actual }}">
+          <span class="lt-punto"><i class="bi {{ 'bi-check-lg' if p.hecho else 'bi-circle' }}"></i></span>
+          <div><strong>{{ p.estado }}</strong><small>{{ p.fecha if p.fecha else ('Fecha no registrada' if p.hecho else 'Por realizar') }}</small></div>
+        </li>
+        {% endfor %}
+      </ol>
+
+      {% if s.estado == "Listo" %}
+      <p class="seg-aviso"><i class="bi bi-bag-check-fill"></i> ¡Tu equipo está listo! Puedes recogerlo en nuestro local.</p>
+      {% endif %}
+    </div>
+    {% else %}
+    <div class="tarjeta seg-tarjeta seg-vacio">
+      <i class="bi bi-search"></i>
+      <h1>Orden no encontrada</h1>
+      <p>No existe una orden con el código <b>{{ codigo }}</b>. Revisa el código de tu comprobante.</p>
+    </div>
+    {% endif %}
+
+    <p class="pie">© Grupo Vasco · Expertos en tecnología · Huánuco</p>
+  </main>
+</body>
+</html>
