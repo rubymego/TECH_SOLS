@@ -1,0 +1,37 @@
+{
+  "archivo": "modelo_equipo.joblib",
+  "algoritmo": "Random Forest (scikit-learn) + histograma HSV y bordes Canny (128x128 px)",
+  "clases": [
+    "laptop",
+    "impresora",
+    "monitor"
+  ],
+  "fotos_por_clase": {
+    "laptop": 10,
+    "impresora": 10,
+    "monitor": 10
+  },
+  "fotos_total": 30,
+  "fotos_entrenamiento": 24,
+  "fotos_prueba": 6,
+  "accuracy": 33.33,
+  "matriz_confusion": [
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ]
+  ],
+  "fecha_entrenamiento": "02/12/2026 16:56",
+  "version_opencv": "4.10.0"
+}

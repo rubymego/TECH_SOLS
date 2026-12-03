@@ -1,0 +1,26 @@
+{
+  "archivos": [
+    "vectorizador.joblib",
+    "modelo_categoria.joblib",
+    "modelo_prioridad.joblib"
+  ],
+  "algoritmo": "Regresión Logística (scikit-learn) + TF-IDF de caracteres (3 a 5 letras)",
+  "ejemplos": 150,
+  "ejemplos_entrenamiento": 120,
+  "ejemplos_prueba": 30,
+  "accuracy_categoria": 86.67,
+  "accuracy_prioridad": 56.67,
+  "categorias": [
+    "bateria",
+    "impresora",
+    "pantalla",
+    "red",
+    "software"
+  ],
+  "prioridades": [
+    "alta",
+    "baja",
+    "media"
+  ],
+  "fecha_entrenamiento": "03/12/2026 15:28"
+}

@@ -1,0 +1,288 @@
+[
+  {
+    "cliente": "RUBY RODRIGUEZ",
+    "equipo": "Laptop Lenovo",
+    "falla": "no enciende la pantalla se pone negro",
+    "categoria": "pantalla",
+    "prioridad": "alta",
+    "solucion": "Falla en el panel de pantalla o en su cable de video. Tiempo: 1 a 2 días. Necesita repuesto.",
+    "telefono": "900339586",
+    "costo": "S/ 180 - S/ 450",
+    "tecnico": "Miguel Huamán",
+    "estado": "En reparación",
+    "id": 1,
+    "fecha": "26/11/2026 16:51",
+    "foto": "",
+    "diagnostico": "",
+    "pasos": [],
+    "tiempo": "",
+    "codigo": "OS-0001",
+    "historial": [
+      {
+        "estado": "Pendiente",
+        "fecha": "26/11/2026 16:51"
+      },
+      {
+        "estado": "En reparación",
+        "fecha": "03/12/2026 16:19"
+      }
+    ],
+    "foto_despues": "",
+    "falla_foto": "",
+    "confianza_falla": null,
+    "tipo_equipo": "",
+    "confianza_equipo": null,
+    "foto_solicitud": ""
+  },
+  {
+    "cliente": "JOSE LUIS",
+    "equipo": "Impresora epson",
+    "falla": "Diagnóstico por foto: Sin daño visible",
+    "categoria": "software",
+    "prioridad": "alta",
+    "solucion": "",
+    "telefono": "900339586",
+    "costo": "S/ 150 - S/ 350",
+    "tecnico": "Lucía Torres",
+    "estado": "Listo",
+    "foto": "20261202_160333_7bf65dbc.jpg",
+    "id": 2,
+    "fecha": "02/12/2026 16:05",
+    "diagnostico": "",
+    "pasos": [],
+    "tiempo": "",
+    "codigo": "OS-0002",
+    "historial": [
+      {
+        "estado": "Pendiente",
+        "fecha": "02/12/2026 16:05"
+      },
+      {
+        "estado": "En reparación",
+        "fecha": "03/12/2026 16:19"
+      },
+      {
+        "estado": "Listo",
+        "fecha": "03/12/2026 16:33"
+      }
+    ],
+    "foto_despues": "20261203_163306_7584aaf0.jpg",
+    "falla_foto": "equipo_mojado",
+    "confianza_falla": 41.3,
+    "tipo_equipo": "",
+    "confianza_equipo": null,
+    "foto_solicitud": ""
+  },
+  {
+    "cliente": "MIGUEL BERROSPI",
+    "equipo": "TECLADO",
+    "falla": "Diagnóstico por foto: Teclado dañado",
+    "categoria": "teclado",
+    "prioridad": "media",
+    "solucion": "",
+    "telefono": "962178214",
+    "costo": "S/ 40 - S/ 180",
+    "diagnostico": "Teclas sueltas o rotas.",
+    "tiempo": "2 horas a 1 día",
+    "pasos": [
+      "Revisar si el mecanismo (tijera) de la tecla está completo.",
+      "Recolocar la tecla o cambiar solo la pieza si hay repuesto.",
+      "Si son varias teclas, cambiar el teclado completo."
+    ],
+    "tecnico": "Miguel Huamán",
+    "id": 3,
+    "codigo": "OS-0003",
+    "fecha": "02/12/2026 17:01",
+    "estado": "Listo",
+    "historial": [
+      {
+        "estado": "Pendiente",
+        "fecha": "02/12/2026 17:01"
+      },
+      {
+        "estado": "Listo",
+        "fecha": "03/12/2026 16:19"
+      }
+    ],
+    "foto": "20261202_165806_8d4d8ec6.jpg",
+    "foto_despues": "",
+    "falla_foto": "teclado_danado",
+    "confianza_falla": 62.0,
+    "tipo_equipo": "",
+    "confianza_equipo": null,
+    "foto_solicitud": ""
+  },
+  {
+    "cliente": "JOSE CARLOS",
+    "equipo": "Laptop Lenovo",
+    "falla": "Diagnóstico por foto: Teclado dañado",
+    "categoria": "teclado",
+    "prioridad": "media",
+    "solucion": "",
+    "telefono": "98766987",
+    "costo": "S/ 40 - S/ 180",
+    "diagnostico": "Teclas sueltas o rotas.",
+    "tiempo": "2 horas a 1 día",
+    "pasos": [
+      "Revisar si el mecanismo (tijera) de la tecla está completo.",
+      "Recolocar la tecla o cambiar solo la pieza si hay repuesto.",
+      "Si son varias teclas, cambiar el teclado completo."
+    ],
+    "tecnico": "Lucía Torres",
+    "id": 4,
+    "codigo": "OS-0004",
+    "fecha": "03/12/2026 15:34",
+    "estado": "En reparación",
+    "historial": [
+      {
+        "estado": "Pendiente",
+        "fecha": "03/12/2026 15:34"
+      },
+      {
+        "estado": "En reparación",
+        "fecha": "03/12/2026 16:19"
+      }
+    ],
+    "foto": "20261203_153306_d610e439.jpg",
+    "foto_despues": "",
+    "falla_foto": "teclado_danado",
+    "confianza_falla": 62.0,
+    "tipo_equipo": "",
+    "confianza_equipo": null,
+    "foto_solicitud": ""
+  },
+  {
+    "cliente": "JOSE LUIS",
+    "equipo": "Impresora",
+    "falla": "Diagnóstico por foto: Teclado dañado",
+    "categoria": "teclado",
+    "prioridad": "media",
+    "solucion": "",
+    "telefono": "98766987",
+    "costo": "S/ 40 - S/ 180",
+    "diagnostico": "Teclas sueltas o rotas.",
+    "tiempo": "2 horas a 1 día",
+    "pasos": [
+      "Revisar si el mecanismo (tijera) de la tecla está completo.",
+      "Recolocar la tecla o cambiar solo la pieza si hay repuesto.",
+      "Si son varias teclas, cambiar el teclado completo."
+    ],
+    "tecnico": "Lucía Torres",
+    "id": 5,
+    "codigo": "OS-0005",
+    "fecha": "03/12/2026 16:19",
+    "estado": "Listo",
+    "historial": [
+      {
+        "estado": "Pendiente",
+        "fecha": "03/12/2026 16:19"
+      },
+      {
+        "estado": "Listo",
+        "fecha": "03/12/2026 16:19"
+      }
+    ],
+    "foto": "20261203_161757_8e29703f.jpg",
+    "foto_solicitud": "static/fotos_solicitudes/OS-0005_6384cb9e.jpg",
+    "foto_despues": "",
+    "falla_foto": "teclado_danado",
+    "confianza_falla": 33.0,
+    "tipo_equipo": "impresora",
+    "confianza_equipo": 58.0
+  },
+  {
+    "cliente": "JOE GERALDINE",
+    "equipo": "Impresora epson",
+    "falla": "Diagnóstico por foto: Pantalla rota",
+    "categoria": "pantalla",
+    "prioridad": "alta",
+    "solucion": "",
+    "telefono": "987654321",
+    "costo": "S/ 250 - S/ 600",
+    "diagnostico": "Panel de pantalla roto por golpe o caída.",
+    "tiempo": "1 a 3 días (según stock)",
+    "pasos": [
+      "Confirmar el daño con un monitor externo (si se ve bien, la placa está sana).",
+      "Respaldar la información del cliente.",
+      "Cotizar el panel compatible con el modelo exacto.",
+      "Cambiar el panel y probar brillo, colores y bisagras."
+    ],
+    "tecnico": "Carlos Ramírez",
+    "id": 6,
+    "codigo": "OS-0006",
+    "fecha": "03/12/2026 16:21",
+    "estado": "Entregado",
+    "historial": [
+      {
+        "estado": "Pendiente",
+        "fecha": "03/12/2026 16:21"
+      },
+      {
+        "estado": "En reparación",
+        "fecha": "03/12/2026 16:30"
+      },
+      {
+        "estado": "Listo",
+        "fecha": "03/12/2026 16:30"
+      },
+      {
+        "estado": "Entregado",
+        "fecha": "03/12/2026 16:30"
+      }
+    ],
+    "foto": "20261203_162049_663c1565.jpg",
+    "foto_solicitud": "static/fotos_solicitudes/OS-0006_4336d78b.jpg",
+    "foto_despues": "20261203_163007_84cec681.jpg",
+    "falla_foto": "pantalla_rota",
+    "confianza_falla": 47.3,
+    "tipo_equipo": "",
+    "confianza_equipo": null
+  },
+  {
+    "cliente": "MIGUEL BERROSPI",
+    "equipo": "Impresora",
+    "falla": "Diagnóstico por foto: Teclado dañado",
+    "categoria": "teclado",
+    "prioridad": "media",
+    "solucion": "",
+    "telefono": "951961220",
+    "costo": "S/ 40 - S/ 180",
+    "diagnostico": "Teclas sueltas o rotas.",
+    "tiempo": "2 horas a 1 día",
+    "pasos": [
+      "Revisar si el mecanismo (tijera) de la tecla está completo.",
+      "Recolocar la tecla o cambiar solo la pieza si hay repuesto.",
+      "Si son varias teclas, cambiar el teclado completo."
+    ],
+    "tecnico": "Lucía Torres",
+    "id": 7,
+    "codigo": "OS-0007",
+    "fecha": "03/12/2026 16:23",
+    "estado": "Entregado",
+    "historial": [
+      {
+        "estado": "Pendiente",
+        "fecha": "03/12/2026 16:23"
+      },
+      {
+        "estado": "En reparación",
+        "fecha": "03/12/2026 16:26"
+      },
+      {
+        "estado": "Listo",
+        "fecha": "03/12/2026 16:29"
+      },
+      {
+        "estado": "Entregado",
+        "fecha": "03/12/2026 16:29"
+      }
+    ],
+    "foto": "20261203_162230_82eadc29.jpg",
+    "foto_solicitud": "static/fotos_solicitudes/OS-0007_df71db56.jpg",
+    "foto_despues": "20261203_162940_a02cd978.jpg",
+    "falla_foto": "teclado_danado",
+    "confianza_falla": 46.0,
+    "tipo_equipo": "impresora",
+    "confianza_equipo": 86.7
+  }
+]
